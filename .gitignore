@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------
+# Vitalue — .gitignore
+# ---------------------------------------------------------------
+
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+body.json
+
+# --- Databases: contain real user data ---
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# --- Node / Expo / React Native ---
+node_modules/
+.expo/
+.expo-shared/
+dist/
+build/
+web-build/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# --- Delivered zips and scratch ---
+_trash/
+*.zip
+*.exe
+*.bak
+tables.py
+seed.py
+vitalue-seed.db
+
+# --- OneDrive / sync conflict copies ---
+*-EnvyTech.*
+*conflicted copy*
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
