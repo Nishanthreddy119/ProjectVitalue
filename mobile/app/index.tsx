@@ -1,6 +1,4 @@
-// Welcome / splash screen.
-// Shows the wordmark briefly, then moves on: to the app if a session is already
-// stored, otherwise straight to the sign-in screen.
+// 
 import { useRouter } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { Animated, StatusBar, StyleSheet, Text, View } from 'react-native';

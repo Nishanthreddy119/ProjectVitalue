@@ -1,10 +1,4 @@
-// Forgot password — two steps in one screen.
-// Step 1: ask for the email. Step 2: enter the six-digit code from the email and a
-// new password.
 //
-// The screen can also be opened directly by the link in the reset email
-// (vitalue://forgot-password?email=...&code=...). expo-router maps that to this route
-// and hands the values over as search params, so both fields arrive filled in.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {

@@ -7,15 +7,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Load backend/.env into the process environment BEFORE Settings is defined — the
-# field defaults below are evaluated at class-definition time, so anything loaded
-# afterwards would arrive too late to be seen.
-#
-# An absolute path, not a relative one, so the values load the same whether the server
-# is started from backend/, from the project root, or by a test runner.
-#
-# override=False: a variable already set in the shell wins over the file. That is what
-# lets the test suite point at a throwaway database without editing anyone's .env.
+
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env", override=False)
 

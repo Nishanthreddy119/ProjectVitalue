@@ -1,18 +1,4 @@
-// The confirmation contract.
-//
-// No price is shown anywhere in Vitalue until the user has seen the exact procedure
-// and said yes to it. This screen is where that happens, and it is why it exists as a
-// screen rather than a line of small print under a search result.
-//
-// The reason is the same one that will govern the language model in A2: the system
-// can be confident and wrong. A free-text matcher — and still more an LLM — can
-// return a plausible code for the wrong study, and a confident wrong price about
-// medical care is a genuinely harmful output. Making the user affirm the CPT code
-// puts a human check between the matcher and the number, so the worst case is an
-// extra tap rather than a misleading figure.
-//
-// The back control is defined in this file rather than imported, so the screen has no
-// dependency on anything outside Sprint 3's original bundle.
+// 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

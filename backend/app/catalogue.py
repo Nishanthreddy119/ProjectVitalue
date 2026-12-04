@@ -1,16 +1,4 @@
-"""The knowledge layer: loading the curated snapshot, and reading it back.
-
-Everything here is ordinary SQL against the tables in 004_catalogue.sql. It is kept
-separate from the API routes so the loader can be tested without HTTP and the queries
-can be tested without a web client.
-
-The loader is deliberately strict. A snapshot row that references an unknown procedure
-code, or carries an unrecognised payer, or has a low rate above its high rate, stops
-the load with an error naming the row. The alternative — skipping bad rows — produces
-a database that looks fine and is quietly wrong, which for a price comparison is the
-worst possible failure: the user is shown three hospitals and told one is cheapest,
-having never been told that a fourth row was discarded.
-"""
+"""The knowledge layer: loading the curated snapshot, and reading it back"""
 from __future__ import annotations
 
 import csv
@@ -62,13 +50,7 @@ def seed_payers(conn: sqlite3.Connection) -> int:
 
 
 def load_snapshot(conn: sqlite3.Connection, csv_path: str | Path,
-                  retrieved_on: str = "") -> LoadReport:
-    """Load data/snapshot/rates.csv into the catalogue tables.
-
-    Re-running replaces the rates for the hospitals in the file rather than appending,
-    so a corrected snapshot can be loaded over an old one without a stale row
-    surviving underneath it.
-    """
+    
     path = Path(csv_path)
     if not path.exists():
         raise SnapshotError(
@@ -200,7 +182,7 @@ def load_snapshot(conn: sqlite3.Connection, csv_path: str | Path,
     return report
 
 
-# ------------------------------------------------------------------- queries ----
+# ----- queries ----
 
 def list_hospitals(conn: sqlite3.Connection) -> list[dict]:
     return [dict(row) for row in conn.execute(
@@ -231,10 +213,7 @@ def list_procedures(conn: sqlite3.Connection) -> list[dict]:
         ORDER BY p.modality, p.code
         """
     )]
-    # The aliases are sent to the client so free-text matching can happen on the
-    # device, with no round trip per keystroke. They are seeded in SQL rather than
-    # held in code (migration 006) because they are the fallback behaviour when the
-    # language model is unavailable, not a convenience.
+    # .
     for row in rows:
         raw = row.pop("alias_list", None)
         row["aliases"] = raw.split("|") if raw else []

@@ -1,14 +1,4 @@
-"""Outbound email.
 
-One job in Sprint 1: send the password-reset code. Kept in its own module so the
-authentication routes do not know or care how a message is delivered — swapping SMTP
-for SendGrid or Amazon SES later means changing this file and nothing else.
-
-If SMTP credentials are absent the message is printed to the server log instead of
-transmitted. That keeps development working without an email account, and the
-configuration guard in config.py refuses to start in production that way, so the
-fallback can never silently reach real users.
-"""
 from __future__ import annotations
 
 import smtplib
@@ -23,12 +13,7 @@ SUBJECT = "Your Vitalue password reset code"
 
 
 def reset_link(email: str, code: str) -> str:
-    """Deep link that opens the app at the reset screen, pre-filled.
-
-    Works in an installed build, where the operating system knows the vitalue://
-    scheme. It will not open Expo Go, which registers its own scheme — that is why
-    the code is the primary instruction in the email and the link is the shortcut.
-    """
+    
     return f"{settings.app_link_base}?email={quote(email)}&code={quote(code)}"
 
 
@@ -126,18 +111,7 @@ def build_reset_message(to_email: str, code: str) -> EmailMessage:
 
 
 def _deliver(message: EmailMessage) -> None:
-    """Hand the message to the SMTP server. Raises on failure.
-
-    Two ways to reach Gmail, and which one works depends on the network:
-
-    * port 587 — connect in the clear, then upgrade to TLS with STARTTLS. The usual
-      choice, but campus and some corporate networks interfere with it, which shows
-      up as SMTPServerDisconnected rather than a clear refusal.
-    * port 465 — TLS from the first byte (SMTPS). Often passes where 587 does not,
-      because there is no plaintext phase for a filtering middlebox to tamper with.
-
-    The port alone decides the mode, so switching is a one-line change in .env.
-    """
+    
     context = ssl.create_default_context()
 
     if settings.smtp_port == 465:
@@ -156,12 +130,7 @@ def _deliver(message: EmailMessage) -> None:
 
 
 def send_reset_email(to_email: str, code: str) -> bool:
-    """Send the reset code. Returns True if it was handed to the mail server.
-
-    Never raises: a reset request must not fail because the mail server is briefly
-    unreachable, and the caller has already told the user the same generic message
-    either way. A failure is logged for the operator.
-    """
+    
     message = build_reset_message(to_email, code)
 
     if not settings.mail_configured:

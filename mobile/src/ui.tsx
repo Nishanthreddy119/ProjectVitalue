@@ -1,8 +1,4 @@
-// Small presentational pieces shared by the Sprint 3 screens.
-//
-// These are defined here rather than added to src/components.tsx so that nothing from
-// Sprint 1 has to change. They use only the theme tokens the existing screens already
-// use, plus a few local accents declared below.
+// 
 import React from 'react';
 import {
   ActivityIndicator,
@@ -16,8 +12,7 @@ import {
 
 import { theme } from './theme';
 
-// Local accents. Kept here rather than guessed at in the theme file so this bundle
-// cannot break the Sprint 1 palette.
+//
 export const accent = {
   border: '#E2E8F0',
   card: '#FFFFFF',

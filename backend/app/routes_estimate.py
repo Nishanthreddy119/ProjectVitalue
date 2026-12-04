@@ -1,23 +1,4 @@
-"""Catalogue and estimate endpoints — Sprint 2's API surface.
 
-Four routes:
-
-    GET  /procedures   what can be priced
-    GET  /hospitals    where, with the source file each hospital's rates came from
-    GET  /payers       which insurers appear in the snapshot
-    GET  /plans        the preset benefit designs offered on the plan screen
-    POST /estimate     the one that matters
-
-`POST /estimate` returns a range, the arithmetic that produced it, and a citation to
-the published file the rate came from. The citation is not decoration: the product's
-claim is that its numbers are traceable, and an estimate the user cannot trace back to
-a source is indistinguishable from one the application invented.
-
-These routes are deliberately unauthenticated. Price data is public by law, the
-snapshot contains no personal information, and the plan figures a user enters are
-accepted in the request and never stored. Requiring a token here would add a login
-wall in front of public information without protecting anything.
-"""
 from __future__ import annotations
 
 import sqlite3
@@ -116,12 +97,7 @@ class EstimateResponse(BaseModel):
 # ------------------------------------------------------------ plan assembly ----
 
 def _build_plan(conn: sqlite3.Connection, supplied: PlanInput) -> Plan:
-    """Turn the request's plan block into an engine Plan.
-
-    A preset supplies the benefit design; the user always supplies how much they have
-    already paid, because no preset can know that. Any explicit figure overrides the
-    preset, so "the standard PPO but my deductible is 2,500" is expressible.
-    """
+   
     base: dict[str, Decimal | None] = {}
     name = "Your plan"
 

@@ -1,13 +1,4 @@
-// A dropdown, built from React Native primitives.
-//
-// No new dependency: this is a Pressable that opens a Modal, both of which ship with
-// React Native. Adding @react-native-picker/picker would mean another npm install,
-// and installs on this project have a poor record.
-//
-// The optional search field inside the sheet is what lets a dropdown replace a
-// searchable list without losing the search: the list is still ranked by whatever
-// matcher the caller supplies, so free-text matching against the alias table keeps
-// working behind a dropdown-shaped control.
+// 
 import React, { useMemo, useState } from 'react';
 import {
   Modal,

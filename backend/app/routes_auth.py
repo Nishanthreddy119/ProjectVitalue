@@ -75,11 +75,7 @@ def signup(body: SignupRequest, conn: sqlite3.Connection = Depends(db.get_db)):
 def login(body: LoginRequest, conn: sqlite3.Connection = Depends(db.get_db)):
     email = body.email.lower().strip()
 
-    # The lock is tested before the account is looked up and before any password is
-    # verified. Checking it later would mean a locked account still accepted the right
-    # password, which stops nobody; looking the user up first would mean only real
-    # accounts could lock, and the lockout response would then announce which
-    # addresses are registered — the thing this endpoint works to hide.
+    # 
     waiting = lockout.seconds_remaining(conn, email)
     if waiting:
         _audit(conn, None, "login_locked", email)
@@ -99,8 +95,7 @@ def login(body: LoginRequest, conn: sqlite3.Connection = Depends(db.get_db)):
         # email addresses are registered.
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, INVALID_CREDENTIALS)
 
-    # The password was right, so the count goes regardless of what happens next: a
-    # disabled account is not a failed guess and should not spend anyone's attempts.
+   
     lockout.clear(conn, email)
 
     if not user["is_active"]:
@@ -136,9 +131,7 @@ def forgot_password(body: ForgotPasswordRequest,
     })
     _audit(conn, user["id"], "reset_requested")
 
-    # Sent after the response goes out: SMTP can take a few seconds, and the user
-    # should not wait for it. It also keeps the response time the same whether or not
-    # the address is registered, so timing cannot be used to enumerate accounts.
+    # 
     background.add_task(mailer.send_reset_email, email, code)
 
     # Only when there is no mail account at all — see MessageResponse.
@@ -187,9 +180,7 @@ def reset_password(body: ResetPasswordRequest,
     })
     db.execute(conn, "mark_reset_used", {"id": row["id"]})
 
-    # Completing a reset proves control of the mailbox, which is a stronger claim than
-    # the password the sign-in lock was protecting. Someone locked out by a stranger's
-    # guesses therefore has a way back in that does not involve waiting.
+    # 
     lockout.clear(conn, email)
     _audit(conn, row["user_id"], "password_reset")
 

@@ -1,14 +1,4 @@
-// A1 — select a procedure.
-//
-// The control is a dropdown, but the matcher behind it is unchanged: the sheet
-// carries a search field, and typing ranks the nine procedures against the alias
-// table seeded in migration 006. "mri on my knee" still finds 73721. Keeping the
-// ranking behind the dropdown is what stops the control change from deleting the
-// free-text behaviour the project is built on.
-//
-// Nothing is priced from here. Choosing a procedure moves to the confirmation
-// screen, which is where a human affirms the exact CPT code before any figure is
-// shown.
+// 
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

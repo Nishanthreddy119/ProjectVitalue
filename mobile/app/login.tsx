@@ -1,4 +1,4 @@
-// Sign in — the first screen after the splash, and the app's signed-out root.
+// Sign In — the first screen after the splash, and the app's signed-out root.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -21,9 +21,9 @@ export default function Login() {
   const params = useLocalSearchParams<{ created?: string; reset?: string }>();
   const notice =
     params.created === '1'
-      ? 'Account created. Sign in to continue.'
+      ? 'Account created. Sign In to continue.'
       : params.reset === '1'
-        ? 'Password updated. Sign in with your new password.'
+        ? 'Password updated. Sign In with your new password.'
         : '';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

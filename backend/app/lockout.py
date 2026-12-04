@@ -1,31 +1,4 @@
-"""Three failed sign-ins, then fifteen minutes out.
-
-The whole policy lives here rather than inside the sign-in route, so that it can be
-tested without a request, a password hash or a user row, and so that the numbers are
-stated once in one place.
-
-Three decisions worth recording, because each one is a trade-off rather than an
-obvious choice:
-
-**Any email string is tracked, registered or not.** If only real accounts could be
-locked, the lockout response would leak which addresses exist — the precise thing the
-sign-in endpoint goes to some trouble to hide. Tracking every address costs a row and
-keeps the two responses indistinguishable in kind.
-
-**The count expires, the lock does not.** Three wrong passwords spread over three
-weeks are a forgetful human, not an attack, so a failure older than the window starts
-the count again. Once the lock is set it runs its full fifteen minutes.
-
-**A locked account stays locked even when the right password arrives.** Otherwise the
-lock would only ever stop an attacker who had already failed — which is to say, it
-would not stop one. The check therefore runs before the password is verified, and the
-password is not verified at all while the lock holds.
-
-The cost of this design is real and should be stated in the paper: anyone who knows a
-user's email address can lock that user out for fifteen minutes by typing a wrong
-password three times. That is the accepted price of a per-account limit, and it is why
-the window is short and self-healing rather than permanent.
-"""
+"""Three failed sign-ins, then fifteen minutes out."""
 from __future__ import annotations
 
 import math

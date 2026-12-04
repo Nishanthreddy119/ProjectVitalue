@@ -1,13 +1,4 @@
-// A5 — the same procedure, the same plan, three hospitals.
-//
-// This is the screen the product exists to produce. The claim in the proposal is that
-// the same study under the same insurance costs wildly different amounts a few miles
-// apart, and that patients cannot see this because the published files are unusable.
-// Here it is, as one list.
-//
-// Ranked by the upper bound rather than the lower, matching the API. When someone is
-// deciding where to have a scan, the number that should drive the decision is the
-// worst case they might be billed, not the best case they might get.
+
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

@@ -1,4 +1,4 @@
-// Shared UI pieces so every screen looks like the same app.
+
 import React from 'react';
 import {
   ActivityIndicator,
@@ -12,12 +12,7 @@ import {
 import Svg, { Path } from 'react-native-svg';
 import { theme } from './theme';
 
-/**
- * The heartbeat rule from the logo, drawn as a real vector path.
- *
- * It used to be approximated with two flat Views and a "⌃" character, which rendered
- * as two dashes and a caret rather than an ECG trace. This is the same geometry as the
- * SVG logo file, so the app and the brand assets now match exactly.
+/*
  */
 export function PulseRule({
   width = 200,
@@ -95,8 +90,7 @@ export function Field({
         placeholderTextColor={theme.colors.textMuted}
         accessibilityLabel={label}
         {...props}
-        // After the spread, and merged rather than replaced, so a caller can restyle
-        // the text (the reset-code field) without losing the border and padding.
+        // 
         style={[styles.input, error ? styles.inputError : null, style]}
       />
       {error ? <Text style={styles.fieldError}>{error}</Text> : null}

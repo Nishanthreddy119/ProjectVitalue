@@ -1,8 +1,5 @@
 // About Vitalue — information only.
-//
-// Reached from the Home screen. It explains what Vitalue is and nothing else: no
-// sign-in, no sign-up, no guest route. Content is fetched from GET /about so it can be
-// changed without shipping a new build; a bundled copy is used if the API is down.
+
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

@@ -1,12 +1,4 @@
-// The back control, in one place.
-//
-// Lifted out of confirm.tsx so every screen after Home uses the same one: the same
-// chevron, the same hit area, the same purple. A back button that moves or changes
-// size between screens reads as a different control each time.
-//
-// `fallback` is where it goes when there is no history to pop — after a fast refresh
-// in development, or on a deep link straight into a pushed screen. Without it
-// `router.back()` silently does nothing and the user is stuck.
+// 
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';

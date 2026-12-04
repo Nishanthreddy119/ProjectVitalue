@@ -1,8 +1,4 @@
-"""SQLite access: connection handling, migrations, and the named-query loader.
 
-No ORM. Queries live in app/sql/*.sql and are addressed by name, so every statement
-the application runs is readable as plain SQL.
-"""
 from __future__ import annotations
 
 import re

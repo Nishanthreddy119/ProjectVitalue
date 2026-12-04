@@ -1,27 +1,4 @@
-"""Payer-name canonicalization.
 
-This is the component the week-1 data gate proved was necessary. Exact string matching
-across the four Chicagoland systems reported **zero** shared payers. After mapping the
-raw strings onto canonical insurers, four payers turned out to be present in all four
-systems. The overlap was always there; the names hid it.
-
-Three distinct problems are responsible, and each needs different handling:
-
-* **Abbreviation.** Northwestern writes `BCBS BCS` and `AET` where Advocate writes
-  `Blue Cross Blue Shield PPO` and `Aetna Choice POS II`.
-* **Embedded contract identifiers.** `FIRST HEALTH PLAN [6034]` carries an internal
-  identifier that varies by contract and must be stripped before matching.
-* **Category confusion.** Rental PPO networks, Medicare Advantage products and
-  Medicaid plans all appear in the same column as commercial insurers. They are not
-  the same kind of thing, and the schema keeps them apart.
-
-The rule that matters most is the last one in this file: **an unrecognised payer
-string raises.** Silently dropping unmapped rows would make the database quietly
-incomplete, and a quietly incomplete price comparison is worse than none — the user
-would be shown "the cheapest of three hospitals" when a fourth, cheaper row had been
-discarded for having an unfamiliar name. Loading is meant to fail loudly and be fixed
-by adding a pattern here.
-"""
 from __future__ import annotations
 
 import re

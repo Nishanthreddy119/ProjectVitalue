@@ -1,8 +1,4 @@
-// Home — the hub once signed in.
-//
-// Sprint 1 left this deliberately bare: a greeting and a way out. Sprint 3 gives it
-// the one thing the product is for, so the first screen after signing in answers
-// "what can I do here?" rather than leaving the user to find out.
+// 
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

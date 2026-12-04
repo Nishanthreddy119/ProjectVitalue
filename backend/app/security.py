@@ -1,14 +1,4 @@
-"""Password hashing, reset codes and JWTs.
 
-Argon2id for passwords (the current OWASP recommendation).
-
-Reset codes are six digits, which is only a million possibilities — small enough that
-a plain SHA-256 of the code could be reversed instantly from a stolen database by
-hashing all million. So codes are stored as an HMAC keyed with the server secret: the
-key is not in the database, so the stored value cannot be matched back to a code
-without also compromising the server's environment. The short expiry and the
-per-request attempt limit in routes_auth.py close the online guessing route.
-"""
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,4 @@
-"""Vitalue API — Sprint 1 (accounts) and Sprint 2 (catalogue and estimates)."""
+
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -13,16 +13,7 @@ from .routes_estimate import router as estimate_router
 
 
 def _report_configuration() -> None:
-    """Print what the server actually loaded, at startup.
-
-    Added after a configuration bug went unnoticed for weeks: settings were read from
-    the environment, but nothing loaded backend/.env into it, so every value silently
-    fell back to its default. Nothing failed — it just quietly did the wrong thing.
-    Printing the resolved configuration makes that class of mistake visible in the
-    first three seconds instead of during a demo.
-
-    Secrets are never printed, only whether they are set.
-    """
+    
     jwt_state = ("DEVELOPMENT DEFAULT — set VITALUE_JWT_SECRET in backend/.env"
                  if settings.jwt_secret.startswith("dev-only-")
                  else "set from the environment")
@@ -43,12 +34,7 @@ def _report_configuration() -> None:
 
 
 def _report_catalogue() -> None:
-    """Say at startup whether there is any price data to serve.
-
-    Without the snapshot loaded, every screen in the app reports "no published price
-    yet" and the confirm screen declines to continue. That is correct behaviour, but
-    it looks identical to a bug, so the server says plainly which it is.
-    """
+    
     try:
         conn = db.connect() if hasattr(db, "connect") else db.get_connection()
     except Exception:                                      # pragma: no cover
