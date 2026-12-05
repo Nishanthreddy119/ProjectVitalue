@@ -33,6 +33,8 @@ A few decisions made deliberately:
 
 Proposal walkthrough: https://lnkd.in/gz7dzXdU
 LinkedIn: https://lnkd.in/p/giPqpr9F
+Sprint 1 Walkthrough: https://youtu.be/t0murJGmndA 
+LinkedIn: https://lnkd.in/p/gct_Zcft
 
 Feedback genuinely welcome.
 
