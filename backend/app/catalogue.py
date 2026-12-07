@@ -50,7 +50,7 @@ def seed_payers(conn: sqlite3.Connection) -> int:
 
 
 def load_snapshot(conn: sqlite3.Connection, csv_path: str | Path,
-    
+                      retrieved_on: str | None = None) -> LoadReport:
     path = Path(csv_path)
     if not path.exists():
         raise SnapshotError(
